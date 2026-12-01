@@ -4,7 +4,7 @@ Here are the open issues in the repo:
 
 <issues-json>
 
-!`curl -sS --max-time 20 https://api.linear.app/graphql -H "Authorization: $LINEAR_API_KEY" -H 'Content-Type: application/json' --data '{"query":"{ issues(first: 100, filter: { team: { key: { eq: \"AI\" } }, labels: { name: { eq: \"Sandcastle\" } }, state: { type: { nin: [\"completed\", \"canceled\", \"duplicate\"] } } }) { nodes { identifier title description labels(first: 10) { nodes { name } } comments(first: 20) { nodes { body } } } } }"}' | jq -e 'if .errors then error(.errors[0].message) else [.data.issues.nodes[] | {id: .identifier, title, body: .description, labels: [.labels.nodes[].name], comments: [.comments.nodes[].body]}] end'`
+!`curl -sS --max-time 20 https://api.linear.app/graphql -H "Authorization: $LINEAR_API_KEY" -H 'Content-Type: application/json' --data '{"query":"{ issues(first: 100, filter: { team: { key: { eq: \"BAZ\" } }, labels: { name: { eq: \"Sandcastle\" } }, state: { type: { nin: [\"completed\", \"canceled\", \"duplicate\"] } } }) { nodes { identifier title description labels(first: 10) { nodes { name } } comments(first: 20) { nodes { body } } } } }"}' | jq -e 'if .errors then error(.errors[0].message) else [.data.issues.nodes[] | {id: .identifier, title, body: .description, labels: [.labels.nodes[].name], comments: [.comments.nodes[].body]}] end'`
 
 </issues-json>
 
