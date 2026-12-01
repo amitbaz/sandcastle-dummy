@@ -9,4 +9,8 @@ describe("farewell", () => {
   it("falls back to a default farewell", () => {
     expect(farewell()).toBe("Goodbye, world!");
   });
+
+  it("uses the given punctuation", () => {
+    expect(farewell("Vite", "?")).toBe("Goodbye, Vite?");
+  });
 });
