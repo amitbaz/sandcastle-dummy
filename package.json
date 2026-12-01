@@ -1,6 +1,19 @@
 {
+  "name": "vite-app-template",
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
   "devDependencies": {
-    "@ai-hero/sandcastle": "^0.16.1"
+    "@ai-hero/sandcastle": "^0.16.1",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.7",
+    "vitest": "^2.1.8"
   },
   "dependencies": {
     "zod": "^4.6.7"
