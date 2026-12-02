@@ -13,7 +13,7 @@ export function greet(name = "world"): string {
 /**
  * Build a friendly farewell message.
  *
- * @param name - Who to say goodbye to, formatted with `titleCase`. Defaults to "world".
+ * @param name - Who to say goodbye to, formatted with `titleCase`. Defaults to "world" (shown as "World").
  * @returns A farewell string, e.g. "Goodbye, Ada Lovelace!".
  */
 export function farewell(name = "world"): string {
