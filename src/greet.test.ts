@@ -6,7 +6,11 @@ describe("greet", () => {
     expect(greet("Vite")).toBe("Hello, Vite!");
   });
 
-  it("falls back to a default greeting", () => {
-    expect(greet()).toBe("Hello, world!");
+  it("returns an empty string when no name is given", () => {
+    expect(greet()).toBe("");
+  });
+
+  it("returns an empty string when the name is undefined", () => {
+    expect(greet(undefined)).toBe("");
   });
 });
