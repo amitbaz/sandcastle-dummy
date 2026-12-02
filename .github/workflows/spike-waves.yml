@@ -3,6 +3,7 @@ on: workflow_call
 concurrency:
   group: spike-${{ github.event.client_payload.id }}
   cancel-in-progress: false
+  queue: max
 jobs:
   start:
     runs-on: ubuntu-latest
@@ -21,7 +22,7 @@ jobs:
     steps:
       - env:
           ID: ${{ matrix.t.id }}
-        run: echo "{\"id\": \"$ID\"}" > "$RUNNER_TEMP/outcome.json"
+        run: 'echo "{\"id\": \"$ID\"}" > "$RUNNER_TEMP/outcome.json"'
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: outcome-${{ matrix.t.id }}
