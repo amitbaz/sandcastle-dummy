@@ -7,7 +7,7 @@ permissions:
   pull-requests: write
 jobs:
   implement:
-    uses: amitbaz/factory/.github/workflows/implement.yml@app-token-ci
+    uses: amitbaz/factory/.github/workflows/implement.yml@main
     secrets:
       LINEAR_CLIENT_ID: ${{ secrets.LINEAR_CLIENT_ID }}
       LINEAR_CLIENT_SECRET: ${{ secrets.LINEAR_CLIENT_SECRET }}
