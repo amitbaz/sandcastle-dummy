@@ -1,3 +1,5 @@
+import { titleCase } from "./format.ts";
+
 /**
  * Build a friendly greeting message.
  *
@@ -6,4 +8,17 @@
  */
 export function greet(name = "world"): string {
   return `Hello, ${name}!`;
+}
+
+/**
+ * Build one friendly greeting for several people.
+ *
+ * @param names - Who to greet. Each name is title-cased. An empty list greets "world".
+ * @returns A greeting string, e.g. "Hello, Ann, Bob and Cy!".
+ */
+export function greetAll(names: string[]): string {
+  if (names.length === 0) return greet();
+  const formatted = names.map(titleCase);
+  const last = formatted.pop()!;
+  return greet(formatted.length > 0 ? `${formatted.join(", ")} and ${last}` : last);
 }
