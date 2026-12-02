@@ -2,8 +2,8 @@
  * Build a friendly greeting message.
  *
  * @param name - Who to greet. Defaults to "world".
- * @returns A greeting string, e.g. "Hello, world!".
+ * @returns A greeting string, e.g. "Hello, world! Welcome aboard.".
  */
 export function greet(name = "world"): string {
-  return `Hello, ${name}!`;
+  return `Hello, ${name}! Welcome aboard.`;
 }
