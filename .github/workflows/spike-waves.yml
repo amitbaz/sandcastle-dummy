@@ -3,7 +3,6 @@ on: workflow_call
 concurrency:
   group: spike-${{ github.event.client_payload.id }}
   cancel-in-progress: false
-  queue: max
 jobs:
   start:
     runs-on: ubuntu-latest
