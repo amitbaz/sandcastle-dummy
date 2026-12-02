@@ -1,0 +1,9 @@
+name: spike-caller
+on:
+  repository_dispatch:
+    types: [spike-wave]
+permissions:
+  contents: write
+jobs:
+  waves:
+    uses: ./.github/workflows/spike-waves.yml
