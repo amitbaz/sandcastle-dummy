@@ -6,6 +6,7 @@ import {
   toggleTheme,
   writeStoredTheme,
 } from "./theme.ts";
+import indexHtml from "../index.html?raw";
 
 function memoryStorage(initial: Record<string, string> = {}) {
   const data = new Map(Object.entries(initial));
@@ -90,5 +91,11 @@ describe("writeStoredTheme", () => {
   it("does not throw when storage is unavailable or throws", () => {
     expect(() => writeStoredTheme(undefined, "dark")).not.toThrow();
     expect(() => writeStoredTheme(throwingStorage, "dark")).not.toThrow();
+  });
+});
+
+describe("index.html pre-paint script", () => {
+  it("reads the same storage key as the theme module", () => {
+    expect(indexHtml).toContain(`getItem("${THEME_STORAGE_KEY}")`);
   });
 });
