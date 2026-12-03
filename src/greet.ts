@@ -17,3 +17,13 @@ export function greet(name = "world"): string {
 export function shout(text: string): string {
   return `${text.toUpperCase()}!`;
 }
+
+/**
+ * Turn text into a quiet whisper.
+ *
+ * @param text - The text to whisper.
+ * @returns The text lowercased with "..." appended, e.g. "hello...".
+ */
+export function whisper(text: string): string {
+  return `${text.toLowerCase()}...`;
+}

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { greet, shout } from "./greet.ts";
+import { greet, shout, whisper } from "./greet.ts";
 
 describe("greet", () => {
   it("greets a given name", () => {
@@ -22,5 +22,15 @@ describe("shout", () => {
 
   it("does not trim the input", () => {
     expect(shout(" hi ")).toBe(" HI !");
+  });
+});
+
+describe("whisper", () => {
+  it("lowercases the text and appends an ellipsis", () => {
+    expect(whisper("HELLO World")).toBe("hello world...");
+  });
+
+  it("returns just the ellipsis for an empty string", () => {
+    expect(whisper("")).toBe("...");
   });
 });
