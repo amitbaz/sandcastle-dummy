@@ -4,6 +4,58 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Vite App</title>
+    <script>
+      // Apply the theme before first paint to avoid a flash of the wrong one.
+      // Mirrors resolveInitialTheme() in src/theme.ts; src/main.ts re-applies it.
+      (function () {
+        var stored = null;
+        try {
+          stored = window.localStorage.getItem("theme");
+        } catch (e) {}
+        var prefersDark =
+          !!window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme =
+          stored === "light" || stored === "dark"
+            ? stored
+            : prefersDark
+              ? "dark"
+              : "light";
+      })();
+    </script>
+    <style>
+      :root,
+      :root[data-theme="light"] {
+        color-scheme: light;
+        --bg: #ffffff;
+        --fg: #1a1a1a;
+        --button-bg: #f0f0f0;
+        --button-border: #c4c4c4;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #121212;
+        --fg: #f0f0f0;
+        --button-bg: #2a2a2a;
+        --button-border: #555555;
+      }
+      body {
+        margin: 0;
+        padding: 2rem;
+        font-family: system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+      }
+      .theme-toggle {
+        font: inherit;
+        padding: 0.5rem 1rem;
+        border: 1px solid var(--button-border);
+        border-radius: 0.375rem;
+        background: var(--button-bg);
+        color: var(--fg);
+        cursor: pointer;
+      }
+    </style>
   </head>
   <body>
     <div id="app"></div>
