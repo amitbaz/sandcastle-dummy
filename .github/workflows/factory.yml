@@ -7,7 +7,7 @@ permissions:
   pull-requests: write
 jobs:
   factory:
-    uses: amitbaz/factory/.github/workflows/factory.yml@main
+    uses: amitbaz/factory/.github/workflows/factory.yml@triage-propose
     secrets:
       LINEAR_CLIENT_ID: ${{ secrets.LINEAR_CLIENT_ID }}
       LINEAR_CLIENT_SECRET: ${{ secrets.LINEAR_CLIENT_SECRET }}
