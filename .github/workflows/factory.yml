@@ -7,7 +7,7 @@ permissions:
   pull-requests: write
 jobs:
   factory:
-    uses: amitbaz/hopper/.github/workflows/run.yml@hopper/baz-165-one-sandbox-per-job-install-the-repo-once-not
+    uses: amitbaz/hopper/.github/workflows/run.yml@main
     secrets:
       LINEAR_CLIENT_ID: ${{ secrets.LINEAR_CLIENT_ID }}
       LINEAR_CLIENT_SECRET: ${{ secrets.LINEAR_CLIENT_SECRET }}
