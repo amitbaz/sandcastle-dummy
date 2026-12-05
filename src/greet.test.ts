@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { greet } from "./greet.ts";
+import { greet, shout } from "./greet.ts";
 
 describe("greet", () => {
   it("greets a given name", () => {
@@ -8,5 +8,15 @@ describe("greet", () => {
 
   it("falls back to a default greeting", () => {
     expect(greet()).toBe("Hello, world!");
+  });
+});
+
+describe("shout", () => {
+  it("shouts the greeting for a given name", () => {
+    expect(shout("Amit")).toBe("HELLO, AMIT!");
+  });
+
+  it("falls back to shouting the default greeting", () => {
+    expect(shout()).toBe("HELLO, WORLD!");
   });
 });
